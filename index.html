@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>La Table de Tétouan · Juvignac · Visite virtuelle</title>
+<meta name="claude:search" content="Visite virtuelle 360° d'un restaurant avec terrasses, piscine et appartements. On navigue de pièce en pièce en faisant glisser l'image et en cliquant sur les flèches, avec la liste des pièces et un plan par niveau. Bandeaux bleus aux couleurs d'un conseiller immobilier.">
+<meta charset="utf-8">
+<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+<style> @-ms-viewport { width: device-width; } </style>
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="iad-theme/iad.css">
+<link rel="stylesheet" href="iad-theme/plan.css">
+</head>
+<body class="multiple-scenes ">
+
+<div id="pano"></div>
+
+<div id="sceneList">
+  <ul class="scenes">
+      <a href="javascript:void(0)" class="scene" data-id="0-terrasse-entree">
+        <li class="text">Terrasse d'entrée</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="1-salle-restaurant">
+        <li class="text">Salle de restaurant</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="2-salle-cote-jardin">
+        <li class="text">Salle côté jardin</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="3-bar">
+        <li class="text">Bar</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="4-cuisine-pro">
+        <li class="text">Cuisine professionnelle</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="5-reserve-sanitaires">
+        <li class="text">Réserve & sanitaires</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="6-terrasse-couverte">
+        <li class="text">Terrasse couverte</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="7-jardin-bar-ete">
+        <li class="text">Jardin & bar d'été</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="8-tente-marocaine">
+        <li class="text">Tente marocaine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="9-deck-piscine">
+        <li class="text">Deck piscine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="10-piscine">
+        <li class="text">Piscine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="11-salon-piscine">
+        <li class="text">Salon de la piscine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="12-toit-terrasse">
+        <li class="text">Toit-terrasse</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="13-appt1-sejour">
+        <li class="text">Appt 1 (étage) · Séjour</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="14-appt1-cuisine">
+        <li class="text">Appt 1 · Cuisine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="15-appt1-salon">
+        <li class="text">Appt 1 · Salon</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="16-appt1-chambre">
+        <li class="text">Appt 1 · Chambre</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="17-appt1-coin-salon">
+        <li class="text">Appt 1 · Coin salon</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="18-appt1-terrasse">
+        <li class="text">Appt 1 · Loggia</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="19-studio-cuisine">
+        <li class="text">Studio (étage) · Cuisine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="20-studio-sejour">
+        <li class="text">Studio · Séjour</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="21-studio-salle-eau">
+        <li class="text">Studio · Salle d'eau</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="22-studio-terrasse">
+        <li class="text">Studio · Terrasse</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="23-appt2-sejour">
+        <li class="text">Appt 2 (RDC) · Séjour-cuisine</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="24-appt2-coin-nuit">
+        <li class="text">Appt 2 · Coin nuit</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="25-appt2-terrasse">
+        <li class="text">Appt 2 · Terrasse</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="26-appt3-couloir">
+        <li class="text">Appt 3 (RDC) · Couloir d'accès</li>
+      </a>
+
+      <a href="javascript:void(0)" class="scene" data-id="27-appt3-sejour">
+        <li class="text">Appt 3 · Séjour</li>
+      </a>
+  </ul>
+</div>
+
+<div id="titleBar">
+  <h1 class="sceneName"></h1>
+</div>
+
+<a href="javascript:void(0)" id="autorotateToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<a href="javascript:void(0)" id="fullscreenToggle">
+  <img class="icon off" src="img/fullscreen.png">
+  <img class="icon on" src="img/windowed.png">
+</a>
+
+<a href="javascript:void(0)" id="sceneListToggle">
+  <img class="icon off" src="img/expand.png">
+  <img class="icon on" src="img/collapse.png">
+</a>
+
+<a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
+  <img class="icon" src="img/up.png">
+</a>
+<a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
+  <img class="icon" src="img/down.png">
+</a>
+<a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
+  <img class="icon" src="img/left.png">
+</a>
+<a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
+  <img class="icon" src="img/right.png">
+</a>
+<a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
+  <img class="icon" src="img/plus.png">
+</a>
+<a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
+  <img class="icon" src="img/minus.png">
+</a>
+
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
+
+<script src="data.js"></script>
+<script src="index.js"></script>
+
+<script src="iad-theme/iad.js"></script>
+<script src="iad-theme/plan-config.js"></script>
+<script src="iad-theme/plan.js"></script>
+</body>
+</html>
+
+
+
+
